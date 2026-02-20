@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biz Strategist — AI Business Strategy Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🧠</span>
+        <span class="logo-text">Biz Strategist</span>
+      </div>
+      <button id="sidebar-close" class="sidebar-close">✕</button>
+    </div>
+
+    <button id="new-session-btn" class="new-session-btn">+ New Session</button>
+
+    <div class="sidebar-section">
+      <h3 class="sidebar-label">Strategy Tools</h3>
+      <div class="tools-grid">
+        <button class="tool-btn" data-tool="swot"><span class="tool-icon">🎯</span><span>SWOT</span></button>
+        <button class="tool-btn" data-tool="business-model"><span class="tool-icon">📐</span><span>Biz Model</span></button>
+        <button class="tool-btn" data-tool="competitive"><span class="tool-icon">⚔️</span><span>Competitive</span></button>
+        <button class="tool-btn" data-tool="financial"><span class="tool-icon">📊</span><span>Financial</span></button>
+        <button class="tool-btn" data-tool="market-size"><span class="tool-icon">🌍</span><span>Market Size</span></button>
+        <button class="tool-btn" data-tool="elevator-pitch"><span class="tool-icon">🎤</span><span>Pitch</span></button>
+        <button class="tool-btn" data-tool="go-to-market"><span class="tool-icon">🚀</span><span>GTM</span></button>
+        <button class="tool-btn" data-tool="risk-assessment"><span class="tool-icon">⚠️</span><span>Risk</span></button>
+      </div>
+    </div>
+
+    <div class="sidebar-section sessions-section">
+      <h3 class="sidebar-label">Sessions</h3>
+      <div id="sessions-list" class="sessions-list">
+        <p class="empty-state">No sessions yet</p>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div id="api-status" class="api-status">
+        <span class="status-dot"></span>
+        <span>Checking API...</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main" class="main">
+    <!-- Top Bar (mobile) -->
+    <div class="topbar">
+      <button id="sidebar-toggle" class="sidebar-toggle">☰</button>
+      <span class="topbar-title" id="topbar-title">Biz Strategist</span>
+      <button id="export-btn" class="export-btn" title="Export chat" style="display:none">📥</button>
+    </div>
+
+    <!-- Welcome Screen (shown when no session active) -->
+    <div id="welcome-screen" class="welcome-screen">
+      <div class="welcome-content">
+        <div class="welcome-icon">🧠</div>
+        <h1>Biz Strategist</h1>
+        <p class="welcome-subtitle">Your AI-powered business strategy consultant</p>
+
+        <div class="welcome-cards">
+          <div class="welcome-card" data-action="chat">
+            <div class="wc-icon">💬</div>
+            <h3>Strategy Chat</h3>
+            <p>Ask anything about business strategy, planning, growth, or operations</p>
+          </div>
+          <div class="welcome-card" data-action="swot">
+            <div class="wc-icon">🎯</div>
+            <h3>SWOT Analysis</h3>
+            <p>Identify strengths, weaknesses, opportunities, and threats</p>
+          </div>
+          <div class="welcome-card" data-action="business-model">
+            <div class="wc-icon">📐</div>
+            <h3>Business Model Canvas</h3>
+            <p>Map out your entire business model in a structured framework</p>
+          </div>
+          <div class="welcome-card" data-action="financial">
+            <div class="wc-icon">📊</div>
+            <h3>Financial Projections</h3>
+            <p>Generate revenue forecasts, cost analysis, and funding needs</p>
+          </div>
+          <div class="welcome-card" data-action="competitive">
+            <div class="wc-icon">⚔️</div>
+            <h3>Competitive Analysis</h3>
+            <p>Analyze competitors with Porter's Five Forces and positioning</p>
+          </div>
+          <div class="welcome-card" data-action="go-to-market">
+            <div class="wc-icon">🚀</div>
+            <h3>Go-To-Market</h3>
+            <p>Build a launch plan with channels, pricing, and KPIs</p>
+          </div>
+        </div>
+
+        <div class="welcome-examples">
+          <h3>Try asking...</h3>
+          <div class="example-prompts">
+            <button class="example-prompt" data-prompt="I'm starting a SaaS company that helps restaurants manage online orders. Help me build a strategy.">🍕 Restaurant SaaS strategy</button>
+            <button class="example-prompt" data-prompt="What's the best pricing strategy for a B2B software product targeting small businesses?">💰 B2B pricing strategy</button>
+            <button class="example-prompt" data-prompt="I have $50K to start a business. What are the highest-ROI businesses I could start?">🏗️ $50K business ideas</button>
+            <button class="example-prompt" data-prompt="Help me prepare for a pitch to VCs. My startup is a fintech app for freelancers.">🎤 VC pitch prep</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Area -->
+    <div id="chat-area" class="chat-area" style="display:none">
+      <div id="messages" class="messages"></div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="input-container">
+        <textarea id="message-input" class="message-input" placeholder="Describe your business or ask a strategy question..." rows="1"></textarea>
+        <button id="send-btn" class="send-btn" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+        </button>
+      </div>
+      <p class="input-hint">Press Enter to send, Shift+Enter for new line</p>
+    </div>
+  </main>
+
+  <!-- Tool Modal -->
+  <div id="tool-modal" class="tool-modal" style="display:none">
+    <div class="tool-modal-content">
+      <div class="tool-modal-header">
+        <h2 id="tool-modal-title">Tool</h2>
+        <button id="tool-modal-close" class="tool-modal-close">✕</button>
+      </div>
+      <div class="tool-modal-body">
+        <p id="tool-modal-desc" class="tool-modal-desc"></p>
+        <textarea id="tool-input" class="tool-input" rows="4" placeholder="Describe your business..."></textarea>
+        <button id="tool-run-btn" class="tool-run-btn">Run Analysis</button>
+      </div>
+      <div id="tool-result" class="tool-result" style="display:none"></div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
